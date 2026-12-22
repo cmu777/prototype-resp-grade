@@ -1,6 +1,8 @@
-# respmeasure: prototype for quantitative causal responsibility
+# respmeasure: prototype for graded causal responsibility
 
-A Python 3.9+ prototype of the AAMAS'27 submission *Graded Causal Responsibility over Multi-Agent Plans*.
+A Python 3.9+ prototype for the paper *Graded Causal Responsibility over Multi-Agent Plans*
+by Chunyan Mu and Nir Oren (AAMAS 2027). Numbers of definitions, examples, theorems and
+algorithms below refer to the paper; they are the same in its full version.
 
 ## Requirements
 
@@ -13,13 +15,15 @@ It implements:
 
 | Paper | Code |
 |---|---|
-| Model (Def. 1), reference profile | `respmeasure/model.py` (`Model`, `Profile`) |
-| Bounded history formulae X, U<=k, R<=k; <>, [] | `respmeasure/formula.py` |
-| Joint plans, restriction, compatible plans (Defs. 5-6) | `respmeasure/plans.py` |
-| Outcome shares mu^Y (counting, probability, H_k) | `respmeasure/shares.py` |
-| Qualitative CAR / CPR / CCR (Alg. 1) | `respmeasure/qualitative.py` |
-| Degrees of CAR / CPR / CCR (Alg. 2) | `respmeasure/degrees.py` |
-| warehouse corridor (Example 1; `corridor`, with C = Go and D = Wait), noisy corridor, random models, 3-SAT hardness instance (`sat_model`) | `respmeasure/examples.py` |
+| Model (Def. 1), reference profile (Def. 5) | `respmeasure/model.py` (`Model`, `Profile`) |
+| Bounded history formulae X, U<=k, R<=k; <>, [] (Defs. 8-9) | `respmeasure/formula.py` |
+| Joint plans, restriction, compatible plans (Defs. 6-7) | `respmeasure/plans.py` |
+| Outcome shares mu^X for X = C (counting), P (probability), H (entropy) (Def. 13) | `respmeasure/shares.py` |
+| Qualitative CAR / CPR / CCR (Defs. 10-12, Alg. 1) | `respmeasure/qualitative.py` |
+| Degrees of CAR / CPR / CCR (Defs. 14-16, Alg. 2) | `respmeasure/degrees.py` |
+| Warehouse corridor (Example 1; `corridor`, with C = Go and D = Wait), noisy corridor, random models, 3-SAT hardness instance (`sat_model`) | `respmeasure/examples.py` |
+
+In the code, the measures C, P and H are the keys `'#'`, `'P'` and `'H'` of the returned dictionaries.
 
 Shares are computed by one of two engines with identical results:
 
@@ -30,7 +34,7 @@ Shares are computed by one of two engines with identical results:
   actions. Both engines still enumerate the alternative plans of agent i.
 
 For Gamma = Ag and deterministic transitions, `qualitative.avoid` decides
-Avoid(K) with a single DP pass (Theorem "Complexity"(2)); pass `fast=False`
+Avoid(K) with a single DP pass (Theorem 2(2)); pass `fast=False`
 to enumerate the plans as Algorithm 1 does.
 
 ## Usage
@@ -48,10 +52,14 @@ degree_car(G, s0, 0, {0, 1}, pi, always(Prop('collision'), 3),
 
 ## Tests
 
-`python3 -m pytest -q tests` checks Examples 2-4 and 7-9 of the paper, the
-formula monitors against the direct semantics, agreement of the two engines,
-Theorem 2 on random instances, the 3-SAT reduction behind NP-hardness, and the
-polynomial Avoid check against enumeration.
+Run `python3 -m pytest -q tests` from this folder.
+
+| File | Checks |
+|---|---|
+| `tests/test_paper.py` | Examples 2-4 and 7-9 |
+| `tests/test_properties.py` | formula monitors against the direct semantics, agreement of the two engines, Theorem 1 on random instances |
+| `tests/test_complexity.py` | the 3-SAT reduction of Theorem 2(2), and the polynomial Avoid check against enumeration |
+| `tests/test_camera_ready.py` | the reduction for degree thresholds of Theorem 2(3), the CCR characterisation of Theorem 1(2), Example 10 (preemption), and the Shapley values of Table 1 |
 
 ## Experiments
 
