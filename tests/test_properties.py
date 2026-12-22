@@ -1,4 +1,4 @@
-"""Engine agreement, monitor vs. direct semantics, and Theorem 2 on random instances."""
+"""Engine agreement, monitor vs. direct semantics, and Theorem 1 on random instances."""
 import random
 from itertools import product
 
@@ -79,7 +79,7 @@ def test_random_models_engines_agree():
                 assert all(abs(d1[m] - d2[m]) < 1e-12 for m in d1)
 
 
-def test_theorem2():
+def test_theorem1():
     """Range, CAR/CCR => degree 1 (converse for Gamma = Ag, deterministic), CPR <=> 1."""
     rng = random.Random(11)
     for make, det in [(lambda: cpd(2), True), (lambda: noisy_cpd(2, .2), False)]:
@@ -108,7 +108,7 @@ def test_theorem2():
 
 
 def test_no_influence_gives_zero():
-    """Outcome depending only on A2: all degrees of A1 vanish (Theorem 2(4))."""
+    """Outcome depending only on A2: all degrees of A1 vanish (Theorem 1(4))."""
     G, s0 = cpd(2)
     prof = Profile.constant([{'C': .75, 'D': .25}] * 2)
     for t in range(1, 5):

@@ -1,4 +1,4 @@
-"""Joint plans (Def. 5), restriction to sub-coalitions and compatible plans (Def. 6).
+"""Joint plans (Def. 6), restriction to sub-coalitions and compatible plans (Def. 7).
 
 A plan of length k is a tuple of k steps; each step is a tuple with one entry
 per agent of Ag, holding that agent's action or None if the agent is not part

@@ -1,4 +1,4 @@
-"""Multi-agent stochastic transition systems (Def. 1) and reference profiles."""
+"""Multi-agent stochastic transition systems (Def. 1) and reference profiles (Def. 5)."""
 from dataclasses import dataclass, field
 from itertools import product
 from typing import Callable, Dict, FrozenSet, List, Optional, Sequence, Tuple

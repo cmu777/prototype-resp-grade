@@ -1,4 +1,4 @@
-"""Outcome shares mu^Y_psi(pi', J) = Y(Hist_{pi'|J} & L_psi) / Y(Hist_{pi'|J}).
+"""Outcome shares (Def. 13) mu^X_psi(pi', J) = X(Hist_{pi'|J} & L_psi) / X(Hist_{pi'|J}).
 
 `tally` returns (#sat, #viol, P(sat), P(viol)) over the histories of length
 |pi'| in which the agents of J follow pi'. Two engines compute it:
@@ -92,7 +92,7 @@ def tally(model, s0, plan: Plan, J: Iterable[int], psi, profile=None,
 
 
 def ratios(t: Tally, neg: bool = False) -> Dict[str, float]:
-    """mu^Y for Y = counting (#), probability (P) and entropy H_k (H)."""
+    """mu^X for X = counting (#), probability (P) and entropy H_k (H)."""
     good, bad = (t.n_viol, t.n_sat) if neg else (t.n_sat, t.n_viol)
     pgood, pbad = (t.p_viol, t.p_sat) if neg else (t.p_sat, t.p_viol)
     total = good + bad

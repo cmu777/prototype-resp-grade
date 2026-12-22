@@ -64,7 +64,7 @@ def random_model(n_states, n=2, actions=('a', 'b'), branching=2, p_label=0.3, se
 
 
 def sat_model(n_vars, clauses):
-    """Hardness instance (Theorem "Complexity"): agent 0 sets x_1..x_n, one per step;
+    """Hardness instance (Theorem 2(2)): agent 0 sets x_1..x_n, one per step;
     agent 1 (the environment, outside Gamma = {0}) picks a clause at step 0.
 
     `clauses` is a list of clauses, each a list of non-zero ints (DIMACS literals).

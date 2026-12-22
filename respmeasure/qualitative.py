@@ -1,4 +1,4 @@
-"""Qualitative CAR, CPR and CCR (Defs. 9-11, Algorithm 1)."""
+"""Qualitative CAR, CPR and CCR (Defs. 10-12, Algorithm 1)."""
 from itertools import combinations
 
 from .plans import compatible

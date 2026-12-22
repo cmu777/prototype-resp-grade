@@ -1,4 +1,4 @@
-"""Degrees of CAR, CPR and CCR (Defs. "CAR/CPR/CCR degrees", Algorithm 2).
+"""Degrees of CAR, CPR and CCR (Defs. 14-16, Algorithm 2).
 
 Each function returns {'#': ..., 'P': ..., 'H': ...}.
 """

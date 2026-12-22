@@ -1,7 +1,7 @@
 """State formulae (propositional) and bounded history formulae X, U<=k, R<=k.
 
 Each history formula offers two evaluators that must agree:
-  * holds(model, states): direct semantics on a history s_0 .. s_k (Def. 8);
+  * holds(model, states): direct semantics on a history s_0 .. s_k (Def. 9);
   * a monitor (init/step/accept) used by the dynamic-programming engine.
 """
 from dataclasses import dataclass

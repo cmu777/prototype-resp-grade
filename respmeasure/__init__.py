@@ -1,8 +1,8 @@
 """Prototype for quantitative causal responsibility (CAR/CPR/CCR) in gamma-ATL.
 
-Implements the definitions of the AAMAS'27 submission: plans, outcome shares
-(Def. "Outcome share"), qualitative CAR/CPR/CCR (Alg. 1) and their degrees
-under the proportional, probabilistic and entropy measures (Alg. 2).
+Implements the definitions of the AAMAS 2027 paper: plans, outcome shares
+(Def. 13), qualitative CAR/CPR/CCR (Defs. 10-12, Alg. 1) and their degrees
+under the counting, probabilistic and entropy measures (Defs. 14-16, Alg. 2).
 """
 from .model import Model, Profile
 from .formula import (Prop, Not, And, Or, TRUE, FALSE, Next, Until, Release,
